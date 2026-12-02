@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartCV AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <img src="logo.png" alt="SmartCV AI">
+        </div>
+
+        <p class="menu-title">MENU</p>
+
+        <nav>
+            <button class="nav-link active" onclick="showPage('home', this)">⌂ Overview</button>
+            <button class="nav-link" onclick="showPage('profile', this)">♙ My Profile</button>
+            <button class="nav-link" onclick="showPage('generator', this)">▤ CV Generator</button>
+            <button class="nav-link" onclick="showPage('analyzer', this)">✧ CV Analyzer</button>
+            <button class="nav-link" onclick="showPage('assistant', this)">◉ AI Assistant</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>SmartCV AI</p>
+            <small>Your Career, Reimagined.</small>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HOME -->
+        <section id="home" class="page active-page">
+
+            <header class="topbar">
+                <span>Dashboard</span>
+                <span class="status">● AI Workspace</span>
+            </header>
+
+            <div class="hero">
+                <img src="logo.png" alt="SmartCV AI Logo" class="hero-logo">
+
+                <p class="eyebrow">YOUR PERSONAL CAREER ASSISTANT</p>
+
+                <h1>Build a CV that<br><span>opens doors.</span></h1>
+
+                <p class="hero-description">
+                    Create professional resumes, analyze your skills
+                    and improve your career opportunities with SmartCV AI.
+                </p>
+
+                <button class="primary-btn" onclick="showPage('generator')">
+                    Create my CV →
+                </button>
+            </div>
+
+            <h2 class="section-heading">Explore your workspace</h2>
+
+            <div class="feature-grid">
+
+                <div class="feature-card" onclick="showPage('profile')">
+                    <div class="feature-icon">♙</div>
+                    <h3>My Profile</h3>
+                    <p>Manage your personal and professional information.</p>
+                </div>
+
+                <div class="feature-card" onclick="showPage('generator')">
+                    <div class="feature-icon">▤</div>
+                    <h3>CV Generator</h3>
+                    <p>Build a professional CV in just a few steps.</p>
+                </div>
+
+                <div class="feature-card" onclick="showPage('analyzer')">
+                    <div class="feature-icon">✧</div>
+                    <h3>CV Analyzer</h3>
+                    <p>Discover your strengths and missing keywords.</p>
+                </div>
+
+                <div class="feature-card" onclick="showPage('assistant')">
+                    <div class="feature-icon">◉</div>
+                    <h3>AI Assistant</h3>
+                    <p>Get useful advice for your career journey.</p>
+                </div>
+
+            </div>
+
+            <div class="promo-banner">
+                <img src="logo.png" alt="SmartCV AI">
+                <div>
+                    <h2>Your Career, Reimagined.</h2>
+                    <p>Create. Analyze. Improve.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- PROFILE -->
+        <section id="profile" class="page">
+
+            <header class="topbar">
+                <span>My Profile</span>
+            </header>
+
+            <div class="page-heading">
+                <h1>Personal Profile</h1>
+                <p>Complete your information to create your CV.</p>
+            </div>
+
+            <div class="panel">
+                <form id="profileForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input id="fullName" placeholder="Your full name">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Professional Title</label>
+                            <input id="jobTitle" placeholder="e.g. Web Developer">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input id="email" type="email" placeholder="example@email.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input id="phone" placeholder="Your phone number">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>Address</label>
+                            <input id="address" placeholder="Your address">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>Professional Summary</label>
+                            <textarea id="summary" placeholder="Introduce yourself..."></textarea>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>Education</label>
+                            <textarea id="education" placeholder="Your education and qualifications..."></textarea>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>Experience</label>
+                            <textarea id="experience" placeholder="Your professional experience..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Skills</label>
+                            <textarea id="skills" placeholder="HTML, CSS, Python..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Languages</label>
+                            <textarea id="languages" placeholder="French, English..."></textarea>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="primary-btn">Save Profile</button>
+
+                </form>
+            </div>
+        </section>
+
+        <!-- CV GENERATOR -->
+        <section id="generator" class="page">
+
+            <header class="topbar">
+                <span>CV Generator</span>
+            </header>
+
+            <div class="page-heading">
+                <h1>Create Your CV</h1>
+                <p>Generate a professional resume using your profile.</p>
+            </div>
+
+            <div class="panel">
+                <label>Choose a template</label>
+
+                <select id="template">
+                    <option value="modern">Modern</option>
+                    <option value="classic">Classic</option>
+                    <option value="minimal">Minimalist</option>
+                </select>
+
+                <button class="primary-btn" onclick="generateCV()">
+                    Generate CV ✧
+                </button>
+            </div>
+
+            <div id="cvPreview" class="cv-preview">
+                <p class="empty-message">Your CV preview will appear here.</p>
+            </div>
+
+            <button class="secondary-btn" onclick="downloadCV()">
+                Download CV as PDF ↓
+            </button>
+
+        </section>
+
+        <!-- CV ANALYZER -->
+        <section id="analyzer" class="page">
+
+            <header class="topbar">
+                <span>CV Analyzer</span>
+            </header>
+
+            <div class="page-heading">
+                <h1>Analyze Your CV</h1>
+                <p>Compare your profile with a job description.</p>
+            </div>
+
+            <div class="panel">
+                <label>Job Description</label>
+                <textarea id="jobOffer" placeholder="Paste the job description here..."></textarea>
+
+                <button class="primary-btn" onclick="analyzeCV()">
+                    Analyze My Profile ✧
+                </button>
+            </div>
+
+            <div id="analysisResult"></div>
+
+        </section>
+
+        <!-- AI ASSISTANT -->
+        <section id="assistant" class="page">
+
+            <header class="topbar">
+                <span>AI Assistant</span>
+                <span class="status">● Online demo</span>
+            </header>
+
+            <div class="page-heading">
+                <h1>SmartCV Assistant</h1>
+                <p>Ask questions about CVs and career development.</p>
+            </div>
+
+            <div class="chat-panel">
+
+                <div class="chat-header">
+                    <img src="logo.png" alt="SmartCV AI">
+                    <div>
+                        <strong>SmartCV Assistant</strong>
+                        <small>Career support assistant</small>
+                    </div>
+                </div>
+
+                <div id="chatMessages" class="chat-messages">
+                    <div class="message bot-message">
+                        Hello! Welcome to SmartCV AI. How can I help you today?
+                    </div>
+                </div>
+
+                <form id="chatForm" class="chat-form">
+                    <input id="chatInput" placeholder="Ask me something..." required>
+                    <button type="submit">➤</button>
+                </form>
+
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
